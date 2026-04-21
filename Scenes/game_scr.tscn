@@ -1,0 +1,117 @@
+[gd_scene load_steps=8 format=3 uid="uid://bjywe3lidfobc"]
+
+[ext_resource type="Script" uid="uid://de428kga0hncj" path="res://Scenes/game_scr.gd" id="1_hxdx2"]
+[ext_resource type="FontFile" uid="uid://mls8y0a1mc05" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="1_tbefl"]
+[ext_resource type="Texture2D" uid="uid://wp177jggydve" path="res://assets/ui/blue_button00.png" id="2_j0cxw"]
+[ext_resource type="Texture2D" uid="uid://gp6kg3a8i3ue" path="res://assets/ui/green_button00.png" id="3_hxdx2"]
+[ext_resource type="PackedScene" uid="uid://bivwopqmoyqup" path="res://Scenes/scorer.tscn" id="5_q73q7"]
+[ext_resource type="PackedScene" uid="uid://cdmk3i8dcthfl" path="res://Scenes/game_over.tscn" id="6_rxos0"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_dk4ld"]
+font = ExtResource("1_tbefl")
+font_size = 24
+outline_size = 10
+outline_color = Color(0.273873, 0.273873, 0.273873, 1)
+
+[node name="GameScr" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_hxdx2")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 15
+theme_override_constants/margin_top = 15
+theme_override_constants/margin_right = 15
+theme_override_constants/margin_bottom = 15
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 30
+
+[node name="GRID" type="GridContainer" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 4
+columns = 7
+
+[node name="MC" type="MarginContainer" parent="MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 0
+theme_override_constants/margin_right = 12
+
+[node name="VB" type="VBoxContainer" parent="MarginContainer/HBoxContainer/MC"]
+layout_mode = 2
+
+[node name="HB" type="HBoxContainer" parent="MarginContainer/HBoxContainer/MC/VB"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/MC/VB/HB"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Moves"
+label_settings = SubResource("LabelSettings_dk4ld")
+
+[node name="MovesLabel" type="Label" parent="MarginContainer/HBoxContainer/MC/VB/HB"]
+layout_mode = 2
+text = "00"
+label_settings = SubResource("LabelSettings_dk4ld")
+
+[node name="HB2" type="HBoxContainer" parent="MarginContainer/HBoxContainer/MC/VB"]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MarginContainer/HBoxContainer/MC/VB/HB2"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Pairs"
+label_settings = SubResource("LabelSettings_dk4ld")
+
+[node name="PairsLabel" type="Label" parent="MarginContainer/HBoxContainer/MC/VB/HB2"]
+layout_mode = 2
+text = "10/10"
+label_settings = SubResource("LabelSettings_dk4ld")
+
+[node name="Break" type="Control" parent="MarginContainer/HBoxContainer/MC/VB"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+
+[node name="ExitButton" type="TextureButton" parent="MarginContainer/HBoxContainer/MC/VB"]
+layout_mode = 2
+size_flags_horizontal = 4
+texture_normal = ExtResource("2_j0cxw")
+texture_pressed = ExtResource("3_hxdx2")
+
+[node name="ExitLabel" type="Label" parent="MarginContainer/HBoxContainer/MC/VB/ExitButton"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Exit"
+label_settings = SubResource("LabelSettings_dk4ld")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Scorer" parent="." instance=ExtResource("5_q73q7")]
+
+[node name="Sound" type="AudioStreamPlayer" parent="."]
+
+[node name="GameOver" parent="." instance=ExtResource("6_rxos0")]
+visible = false
+layout_mode = 1
+
+[connection signal="pressed" from="MarginContainer/HBoxContainer/MC/VB/ExitButton" to="." method="_on_exit_button_pressed"]

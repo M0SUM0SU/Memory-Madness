@@ -1,0 +1,34 @@
+[gd_scene load_steps=5 format=3 uid="uid://fffu05088hy1"]
+
+[ext_resource type="Script" uid="uid://qpubkhsygn2r" path="res://Scenes/master.gd" id="1_dla66"]
+[ext_resource type="Texture2D" uid="uid://cvgcv7b8ix6ug" path="res://assets/images/backgroundEmpty.png" id="1_xwxdq"]
+[ext_resource type="PackedScene" uid="uid://dlkqqwglicaju" path="res://Scenes/main.tscn" id="3_ui57x"]
+[ext_resource type="PackedScene" uid="uid://bjywe3lidfobc" path="res://Scenes/game_scr.tscn" id="4_2xxif"]
+
+[node name="Master" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dla66")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_xwxdq")
+expand_mode = 3
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+
+[node name="Main" parent="." instance=ExtResource("3_ui57x")]
+visible = false
+layout_mode = 1
+
+[node name="GameScr" parent="." instance=ExtResource("4_2xxif")]
+layout_mode = 1
